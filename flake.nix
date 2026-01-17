@@ -27,9 +27,10 @@
           MP3FILE=$(mktemp --suffix=.mp3)
           SUBFILE=$(mktemp --suffix=.vtt)
 
+          # See `edge-tts --list-voices` for other voices
           edge-tts \
-            -v pt-BR-FranciscaNeural \
-            -t "$TEXT" \
+            --voice pt-BR-FranciscaNeural \
+            --text "$TEXT" \
             --write-media "$MP3FILE" \
             --write-subtitles "$SUBFILE"
 
