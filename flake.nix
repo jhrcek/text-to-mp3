@@ -33,7 +33,11 @@
             --write-media "$MP3FILE" \
             --write-subtitles "$SUBFILE"
 
-          mpv --no-video --sub-file="$SUBFILE" "$MP3FILE"
+          # --msg-level to suppress non-error messages like these:
+          # [ffmpeg/demuxer] mp3: Estimating duration from bitrate, this may be inaccurate
+          # ● Audio  --aid=1  (mp3 1ch 24000 Hz 48 kbps)
+          # ● Subs   --sid=1  'tmp.eLXcfmHPUS.vtt' (subrip) [external]
+          mpv --no-video --msg-level=cplayer=error,ffmpeg=error --sub-file="$SUBFILE" "$MP3FILE"
           rm "$MP3FILE" "$SUBFILE"
         '';
       };
