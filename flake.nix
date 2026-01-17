@@ -24,15 +24,17 @@
           fi
 
           TEXT="$*"
-          TMPFILE=$(mktemp --suffix=.mp3)
+          MP3FILE=$(mktemp --suffix=.mp3)
+          SUBFILE=$(mktemp --suffix=.vtt)
 
           edge-tts \
             -v pt-BR-FranciscaNeural \
             -t "$TEXT" \
-            --write-media "$TMPFILE"
+            --write-media "$MP3FILE" \
+            --write-subtitles "$SUBFILE"
 
-          mpv --no-video "$TMPFILE"
-          rm "$TMPFILE"
+          mpv --no-video --sub-file="$SUBFILE" "$MP3FILE"
+          rm "$MP3FILE" "$SUBFILE"
         '';
       };
     in {
