@@ -8,13 +8,15 @@
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
 
+      packages = with pkgs; [
+        python3Packages.edge-tts
+        poppler-utils
+        mpv
+      ];
+
       speak = pkgs.writeShellApplication {
         name = "speak";
-        runtimeInputs = with pkgs; [
-          python3Packages.edge-tts
-          mpv
-          coreutils
-        ];
+        runtimeInputs = packages;
         text = ''
           if [ $# -eq 0 ]; then
             echo "Usage: speak TEXT-TO-SPEAK"
@@ -35,11 +37,7 @@
       };
     in {
       devShells.${system}.default = pkgs.mkShell {
-        packages = with pkgs; [
-          python3Packages.edge-tts
-          poppler-utils
-          mpv
-        ];
+        packages = packages;
       };
 
       packages.${system}.default = speak;
